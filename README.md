@@ -8,7 +8,7 @@ Works on **Chrome** and **Edge** (any Chromium-based browser).
 
 - **Political Keyword Filter** — Hides tweets/posts matching configurable political keywords
 - **Country Filter (Twitter/X)** — Hides tweets from accounts based in specified countries using Twitter's "Account based in" label
-- **Whitelist Override** — Content matching whitelisted keywords (finance, trading, 3D modeling, VRChat, etc.) is never hidden
+- **Whitelist Override** — Content matching whitelisted keywords (finance, AI, tech) is never hidden
 - **Blocked Log** — See exactly what was filtered and why
 - **Debug Mode** — Toggle to show filtered items semi-transparent with reason badges instead of fully hiding them
 - **3 Themes** — Midnight (dark purple), Bloomberg (black + orange), Vanilla Cream (light mode)
@@ -43,3 +43,8 @@ Click the extension icon to open the popup. All keywords, countries, and setting
 ## License
 
 MIT
+
+---
+
+<sub>Co-authored with 🤖 [Claude](https://claude.ai) by Anthropic</sub>
+
