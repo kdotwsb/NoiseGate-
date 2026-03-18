@@ -1,0 +1,39 @@
+/* content-styles.css — Shared styles for filtered elements */
+
+/* Normal mode — completely hidden */
+[data-feedfilter-hidden="true"]:not([data-feedfilter-debug="true"]) {
+  opacity: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  pointer-events: none !important;
+  transition: opacity 0.2s ease, max-height 0.3s ease !important;
+}
+
+/* Debug mode — show filtered items faded with red border and reason label */
+[data-feedfilter-hidden="true"][data-feedfilter-debug="true"] {
+  opacity: 0.2 !important;
+  border: 2px dashed #ff4444 !important;
+  border-radius: 4px !important;
+  position: relative !important;
+  background: rgba(255, 68, 68, 0.03) !important;
+  transition: opacity 0.2s ease !important;
+}
+
+[data-feedfilter-hidden="true"][data-feedfilter-debug="true"]::after {
+  content: "🛡️ " attr(data-feedfilter-reason);
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: rgba(255, 68, 68, 0.9);
+  color: white;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  z-index: 99999;
+  font-family: Consolas, monospace;
+  pointer-events: none;
+  white-space: nowrap;
+}

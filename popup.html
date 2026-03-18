@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feed Filter</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <div class="header-top">
+      <div class="logo">
+        <span class="logo-icon">🛡️</span>
+        <span class="logo-text">FEED FILTER</span>
+      </div>
+      <label class="master-toggle">
+        <input type="checkbox" id="masterToggle" checked>
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+    <div class="stats-bar">
+      <div class="stat">
+        <span class="stat-value" id="statTotal">0</span>
+        <span class="stat-label">blocked</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="statPolitical">0</span>
+        <span class="stat-label">political</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="statCountry">0</span>
+        <span class="stat-label">country</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <div class="toolbar-item">
+      <span class="toolbar-label">🎨</span>
+      <select id="themeSelector" class="theme-select">
+        <option value="default">Midnight</option>
+        <option value="bloomberg">Bloomberg</option>
+        <option value="vanilla">Vanilla Cream</option>
+      </select>
+    </div>
+    <div class="toolbar-item">
+      <span class="toolbar-label">🔍 Debug</span>
+      <label class="toggle-small">
+        <input type="checkbox" id="debugToggle">
+        <span class="toggle-slider-sm"></span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Sections -->
+  <div class="content">
+
+    <!-- Political Filter -->
+    <div class="section">
+      <div class="section-header" data-toggle="political-section">
+        <div class="section-title">
+          <span class="section-icon">🚫</span>
+          <span>Political Filter</span>
+        </div>
+        <div class="section-controls">
+          <label class="toggle-small">
+            <input type="checkbox" id="politicalToggle" checked>
+            <span class="toggle-slider-sm"></span>
+          </label>
+          <span class="chevron">▾</span>
+        </div>
+      </div>
+      <div class="section-body" id="political-section">
+        <p class="section-desc">Keywords that will hide tweets, posts, and articles containing political content.</p>
+        <textarea id="politicalKeywords" placeholder="Enter keywords, one per line..." rows="6"></textarea>
+        <div class="keyword-actions">
+          <button class="btn btn-sm" id="sortPolitical">A→Z Sort</button>
+          <span class="keyword-count" id="politicalCount">0 keywords</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Country Filter -->
+    <div class="section">
+      <div class="section-header" data-toggle="country-section">
+        <div class="section-title">
+          <span class="section-icon">🌍</span>
+          <span>Country Filter</span>
+          <span class="badge">Twitter/X</span>
+        </div>
+        <div class="section-controls">
+          <label class="toggle-small">
+            <input type="checkbox" id="countryToggle" checked>
+            <span class="toggle-slider-sm"></span>
+          </label>
+          <span class="chevron">▾</span>
+        </div>
+      </div>
+      <div class="section-body" id="country-section">
+        <p class="section-desc">Hide tweets from accounts based in these countries. Uses Twitter's "Account based in" label.</p>
+        <textarea id="blockedCountries" placeholder="Enter country names, one per line..." rows="4"></textarea>
+        <div class="keyword-actions">
+          <button class="btn btn-sm" id="sortCountries">A→Z Sort</button>
+          <span class="keyword-count" id="countryCount">0 countries</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Whitelist -->
+    <div class="section">
+      <div class="section-header" data-toggle="whitelist-section">
+        <div class="section-title">
+          <span class="section-icon">✅</span>
+          <span>Whitelist</span>
+          <span class="badge badge-green">Override</span>
+        </div>
+        <div class="section-controls">
+          <span class="chevron">▾</span>
+        </div>
+      </div>
+      <div class="section-body collapsed" id="whitelist-section">
+        <p class="section-desc">Content matching these keywords will <strong>never</strong> be hidden, even if it matches political keywords.</p>
+        <textarea id="whitelistKeywords" placeholder="Enter whitelist keywords, one per line..." rows="6"></textarea>
+        <div class="keyword-actions">
+          <button class="btn btn-sm" id="sortWhitelist">A→Z Sort</button>
+          <span class="keyword-count" id="whitelistCount">0 keywords</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Blocked Log -->
+    <div class="section">
+      <div class="section-header" data-toggle="log-section">
+        <div class="section-title">
+          <span class="section-icon">📋</span>
+          <span>Blocked Log</span>
+          <span class="badge badge-red" id="logCountBadge">0</span>
+        </div>
+        <div class="section-controls">
+          <button class="btn btn-sm" id="clearLog" style="font-size:10px; padding:2px 8px;">Clear</button>
+          <span class="chevron">▾</span>
+        </div>
+      </div>
+      <div class="section-body collapsed" id="log-section">
+        <div id="blockedLogList" class="blocked-log-list">
+          <p class="section-desc" style="text-align:center;">No blocked items yet.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <button class="btn btn-primary" id="saveBtn">💾 Save Settings</button>
+    <div class="footer-links">
+      <button class="btn btn-ghost btn-sm" id="resetStats">Reset Stats</button>
+      <button class="btn btn-ghost btn-sm" id="resetDefaults">Reset All</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Settings saved!</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
