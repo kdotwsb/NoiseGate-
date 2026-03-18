@@ -37,8 +37,7 @@ Works on **Chrome** and **Edge** (any Chromium-based browser).
 Click the extension icon to open the popup. All keywords, countries, and settings are fully editable. Changes apply instantly.
 
 ## Screenshots
-
-*Coming soon*
+<img width="376" height="482" alt="image" src="https://github.com/user-attachments/assets/6df2db98-7e9e-491a-af37-ceca16e576fd" />
 
 ## License
 
